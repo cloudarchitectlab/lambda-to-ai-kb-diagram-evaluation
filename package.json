@@ -1,0 +1,21 @@
+{
+  "name": "lambda-to-ai-kb-diagram-evaluation",
+  "version": "1.0.0",
+  "description": "--- document_type: case-study authority_class: descriptive status: draft ---",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "node --test architecture-facts.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@mermaid-js/parser": "^1.2.1",
+    "mermaid": "^11.17.0",
+    "mermaid-parser-bundle": "^0.2.0"
+  }
+}

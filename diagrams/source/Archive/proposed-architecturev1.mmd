@@ -1,0 +1,44 @@
+flowchart LR
+    ENGINEER["Engineer"]
+
+    subgraph LOCAL["CAL-005 Local Preprocessing — Proposed"]
+        SOURCE["Mermaid source<br/>Untrusted architecture evidence"]
+        PARSER["@mermaid-js/parser<br/>Local AST viability test"]
+        AST["Mermaid AST<br/>Preserved parser output"]
+        EXTRACTOR["Deterministic extractor<br/>No interpretation or repair"]
+        FACTS["Architecture fact model<br/>Nodes, labels, subgraphs,<br/>edges, and edge labels"]
+        RENDERER["Deterministic renderer<br/>Fixed natural-language templates"]
+        EVIDENCE["Controlled plain-English facts<br/>Untrusted observed evidence"]
+    end
+
+    subgraph EXISTING["Existing Evaluation Capability"]
+        EVALUATOR["Bedrock Knowledge Base evaluator<br/>Semantic comparison and explanation"]
+        KNOWLEDGE["Governed CAL knowledge<br/>Expected-state authority"]
+        FINDINGS["Cited evaluation findings<br/>Human review"]
+    end
+
+    ENGINEER --> SOURCE
+    SOURCE --> PARSER
+    PARSER --> AST
+    AST --> EXTRACTOR
+    EXTRACTOR --> FACTS
+    FACTS --> RENDERER
+    RENDERER --> EVIDENCE
+    EVIDENCE --> EVALUATOR
+    KNOWLEDGE --> EVALUATOR
+    EVALUATOR --> FINDINGS
+
+    SOURCE -.->|"Source provenance"| FACTS
+    FACTS -.->|"Fact provenance"| EVIDENCE
+
+    classDef untrusted fill:#fff3cd,stroke:#856404,color:#212529
+    classDef deterministic fill:#d1ecf1,stroke:#0c5460,color:#212529
+    classDef governed fill:#d4edda,stroke:#155724,color:#212529
+    classDef ai fill:#e2d9f3,stroke:#563d7c,color:#212529
+    classDef output fill:#f8f9fa,stroke:#495057,color:#212529
+
+    class SOURCE,EVIDENCE untrusted
+    class PARSER,AST,EXTRACTOR,FACTS,RENDERER deterministic
+    class KNOWLEDGE governed
+    class EVALUATOR ai
+    class ENGINEER,FINDINGS output

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.*
+!*.example
+evaluation/ast/*.json
+.DS_Store
+**/.DS_Store

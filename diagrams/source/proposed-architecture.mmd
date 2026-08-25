@@ -1,0 +1,24 @@
+flowchart TD
+
+    subgraph Deterministic["Deterministic Artifact Processing"]
+        Mermaid["Mermaid Architecture Artifact"]
+        Parser["Mermaid Parser"]
+        Extractor["Deterministic Extractor"]
+        Facts["Compact Architecture Facts"]
+
+        Mermaid --> Parser
+        Parser --> Extractor
+        Extractor --> Facts
+    end
+
+    subgraph AI["AI Evaluation"]
+        Retrieval["Amazon Bedrock Knowledge Retrieval"]
+        Evaluator["LLM Architecture Evaluator"]
+        Verdict["PASS / FAIL / NOT EVALUABLE"]
+
+        Retrieval --> Evaluator
+        Evaluator --> Verdict
+    end
+
+    Facts --> Retrieval
+

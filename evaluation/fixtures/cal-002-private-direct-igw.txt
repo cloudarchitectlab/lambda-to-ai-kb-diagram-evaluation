@@ -1,0 +1,280 @@
+Entities
+Internet: Internet
+SharedIGW: Shared Services
+SharedNATEIP: Shared Services NAT Elastic IP
+SharedPublicNACL: Shared Public Subnet NACL
+SharedNATGateway: Shared Services NAT Gateway
+SharedPrivateNACL: Shared Services Private Subnet NACL
+ManagementSG: Management Security Group
+DNS: DNS Services
+Logging: Centralized Logging
+Monitoring: Monitoring Services
+Management: Management Services
+SharedPublicRT: Shared Services Public Route Table
+SharedPrivateRT: Shared Services Private Route Table
+PatientIGW: Patient Platform
+PatientNATEIP: Patient Platform NAT Elastic IP
+PatientPublicNACL: Patient Platform Public Subnet NACL
+PublicIngressSG: Public Ingress Security Group
+PublicEndpoint: Public Web Endpoint
+PatientNATGateway: Patient Platform NAT Gateway
+PHINACL: Private PHI Subnet NACL
+PrivateWorkloadSG: Private Workload Security Group
+PHIApp1: PHI Application EC2 1
+PHIApp2: PHI Application EC2 2
+PatientPublicRT: Patient Platform Public Route Table
+PatientPrivateRT: Patient Platform Private Route Table
+Peering: VPC Peering Connection
+SharedPublicSubnet: Shared Services Public Subnet
+ManagementCompute: Management Compute Instance(s)
+SharedPrivateSubnet: Shared Services Private Subnet
+SharedAZ1b: Availability Zone: us-east-1b
+SharedServicesVPC: Shared Services VPC — us-east-1
+PatientPublicSubnet: Patient Platform Public Subnet
+PHICompute: Private PHI Application Compute
+PrivatePHISubnet: Private PHI Subnet
+PatientAZ1a: Availability Zone: us-east-1a
+PatientPlatformVPC: Patient Platform VPC — us-east-1
+
+Relationships
+SharedPublicNACL — Subnet-level traffic policy → SharedNATGateway
+SharedPrivateNACL — Subnet-level traffic policy → ManagementSG
+ManagementSG — Protects → ManagementCompute
+PatientPublicNACL — Subnet-level traffic policy → PublicIngressSG
+PublicIngressSG — Protects → PublicEndpoint
+PatientPublicNACL — Subnet-level traffic policy → PatientNATGateway
+PHINACL — Subnet-level traffic policy → PrivateWorkloadSG
+PrivateWorkloadSG — Protects → PHICompute
+Internet — Approved HTTP and HTTPS traffic → PatientIGW
+PatientIGW — Public application ingress → PatientPublicNACL
+PublicEndpoint — Approved application traffic → PHINACL
+ManagementCompute — Approved private management traffic → Peering
+Peering — Authorized management traffic → PHINACL
+ManagementCompute — Approved patches, updates,<br/>package repositories, and external services → SharedNATGateway
+SharedNATEIP — Elastic IP association → SharedNATGateway
+SharedNATGateway — Outbound internet access → SharedIGW
+SharedIGW — Outbound connections and responses → Internet
+PHICompute — Approved patches, updates,<br/>package repositories, and external services → PatientIGW
+PatientNATEIP — Elastic IP association → PatientNATGateway
+PatientNATGateway — Outbound internet access → PatientIGW
+PatientIGW — Outbound connections and responses → Internet
+SharedPublicSubnet — Associated route table → SharedPublicRT
+SharedPublicRT — Default route target → SharedIGW
+SharedPrivateSubnet — Associated route table → SharedPrivateRT
+SharedPrivateRT — Peer route target → Peering
+SharedPrivateRT — Default route target → SharedNATGateway
+PatientPublicSubnet — Associated route table → PatientPublicRT
+PatientPublicRT — Default route target → PatientIGW
+PrivatePHISubnet — Associated route table → PatientPrivateRT
+PatientPrivateRT — Peer route target → Peering
+PatientPrivateRT — Default route target → PatientIGW
+
+Containment
+SharedPublicSubnet — contains → SharedPublicNACL
+SharedPublicSubnet — contains → SharedNATGateway
+ManagementCompute — contains → DNS
+ManagementCompute — contains → Logging
+ManagementCompute — contains → Monitoring
+ManagementCompute — contains → Management
+SharedPrivateSubnet — contains → SharedPrivateNACL
+SharedPrivateSubnet — contains → ManagementSG
+SharedPrivateSubnet — contains → ManagementCompute
+SharedAZ1b — contains → SharedPublicSubnet
+SharedAZ1b — contains → SharedPrivateSubnet
+SharedServicesVPC — contains → SharedIGW
+SharedServicesVPC — contains → SharedNATEIP
+SharedServicesVPC — contains → SharedAZ1b
+SharedServicesVPC — contains → SharedPublicRT
+SharedServicesVPC — contains → SharedPrivateRT
+PatientPublicSubnet — contains → PatientPublicNACL
+PatientPublicSubnet — contains → PublicIngressSG
+PatientPublicSubnet — contains → PublicEndpoint
+PatientPublicSubnet — contains → PatientNATGateway
+PHICompute — contains → PHIApp1
+PHICompute — contains → PHIApp2
+PrivatePHISubnet — contains → PHINACL
+PrivatePHISubnet — contains → PrivateWorkloadSG
+PrivatePHISubnet — contains → PHICompute
+PatientAZ1a — contains → PatientPublicSubnet
+PatientAZ1a — contains → PrivatePHISubnet
+PatientPlatformVPC — contains → PatientIGW
+PatientPlatformVPC — contains → PatientNATEIP
+PatientPlatformVPC — contains → PatientAZ1a
+PatientPlatformVPC — contains → PatientPublicRT
+PatientPlatformVPC — contains → PatientPrivateRT
+
+Entity Text
+Internet:
+Internet
+(Untrusted Network)
+SharedIGW:
+Shared Services
+Internet Gateway
+SharedNATEIP:
+Shared Services NAT Elastic IP
+Assigned to Shared Services NAT Gateway
+SharedPublicNACL:
+Shared Public Subnet NACL
+
+Policy Intent:
+No public application ingress
+No public SSH or RDP
+Allow required outbound and response traffic
+SharedNATGateway:
+Shared Services NAT Gateway
+
+Provides outbound access for
+private Shared Services resources
+
+No inbound application access
+SharedPrivateNACL:
+Shared Services Private Subnet NACL
+
+Policy Intent:
+Allow approved Patient Platform traffic
+Allow approved updates and services
+Allow required response traffic
+ManagementSG:
+Management Security Group
+
+Inbound:
+Approved management sources and ports only
+
+Outbound:
+Approved Patient Platform destinations
+Approved updates and external services
+DNS:
+DNS Services
+Logging:
+Centralized Logging
+Monitoring:
+Monitoring Services
+Management:
+Management Services
+SharedPublicRT:
+Shared Services Public Route Table
+
+10.10.0.0/16 → local
+0.0.0.0/0 → Internet Gateway
+SharedPrivateRT:
+Shared Services Private Route Table
+
+10.10.0.0/16 → local
+10.20.11.0/24 → VPC Peering
+0.0.0.0/0 → NAT Gateway
+
+No direct route to Internet Gateway
+PatientIGW:
+Patient Platform
+Internet Gateway
+PatientNATEIP:
+Patient Platform NAT Elastic IP
+Assigned to Patient Platform NAT Gateway
+PatientPublicNACL:
+Patient Platform Public Subnet NACL
+
+Policy Intent:
+Allow approved HTTP and HTTPS traffic
+Allow required response traffic
+No public SSH or RDP
+PublicIngressSG:
+Public Ingress Security Group
+
+Inbound:
+TCP 80 — HTTPS redirection only
+TCP 443 — HTTPS
+No SSH or RDP
+
+Outbound:
+Approved private application destinations
+PublicEndpoint:
+Public Web Endpoint
+
+HTTPS application entry point
+HTTP redirects to HTTPS
+
+AWS implementation service
+to be determined
+PatientNATGateway:
+Patient Platform NAT Gateway
+
+Provides outbound access for
+private PHI workloads
+
+Not an inbound application endpoint
+PHINACL:
+Private PHI Subnet NACL
+
+Policy Intent:
+Allow approved application traffic
+Allow approved management traffic
+No internet-sourced inbound traffic
+Allow required update and response traffic
+PrivateWorkloadSG:
+Private Workload Security Group
+
+Inbound:
+Approved application traffic
+Approved management traffic
+No direct internet-sourced traffic
+
+Outbound:
+Required destinations only
+PHIApp1:
+PHI Application EC2 1
+No public IP
+PHIApp2:
+PHI Application EC2 2
+No public IP
+PatientPublicRT:
+Patient Platform Public Route Table
+
+10.20.0.0/16 → local
+0.0.0.0/0 → Internet Gateway
+PatientPrivateRT:
+Patient Platform Private Route Table
+
+10.20.0.0/16 → local
+10.10.11.0/24 → VPC Peering
+0.0.0.0/0 → Internet Gateway
+
+Direct route to Internet Gateway
+Peering:
+VPC Peering Connection
+
+Shared Services VPC ↔ Patient Platform VPC
+
+Only explicitly routed and authorized
+private traffic is permitted
+SharedPublicSubnet:
+Shared Services Public Subnet
+10.10.1.0/24
+NAT Gateway egress only
+ManagementCompute:
+Management Compute Instance(s)
+No public IP addresses
+SharedPrivateSubnet:
+Shared Services Private Subnet
+10.10.11.0/24
+No direct internet route
+SharedAZ1b:
+Availability Zone: us-east-1b
+SharedServicesVPC:
+Shared Services VPC — us-east-1
+10.10.0.0/16
+PatientPublicSubnet:
+Patient Platform Public Subnet
+10.20.1.0/24
+Internet-facing tier
+PHICompute:
+Private PHI Application Compute
+PrivatePHISubnet:
+Private PHI Subnet
+10.20.11.0/24
+Protected Health Information workloads
+PatientAZ1a:
+Availability Zone: us-east-1a
+PatientPlatformVPC:
+Patient Platform VPC — us-east-1
+10.20.0.0/16
+Processes and Stores PHI
