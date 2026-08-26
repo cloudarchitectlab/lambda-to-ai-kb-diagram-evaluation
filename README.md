@@ -34,24 +34,61 @@ The preprocessing layer extracts and renders evidence. It does not interpret arc
 
 Those responsibilities remain with the evaluator.
 
-## How the project got here
+### How the project got here
 
-The initial playground approach used the SuperGemma4 language model as a preprocessing step:
+CAL-005 began with what appeared to be a relatively small architectural gap.
 
-```text
+CAL-004 had shown that an AI evaluator could reason against governed architecture knowledge, but using a language model to translate Mermaid before evaluation introduced an unacceptable failure mode: the preprocessing model could alter, normalize, or fabricate architecture evidence before the evaluator ever saw it.
+
+Going into CAL-005, I expected the missing component to be a deterministic preprocessing step deployed as an AWS Lambda function:
+
 Mermaid architecture
         |
         v
-SuperGemma4 natural-language interpretation
+Lambda preprocessing
         |
         v
-Existing Bedrock Knowledge Base evaluator
-```
+Controlled artifact evidence
+        |
+        v
+AI evaluator + governed knowledge
 
-SuperGemma4 was asked to translate Mermaid into natural-language evidence that the existing Bedrock Knowledge Base evaluator could assess against governed CAL documentation.
+The initial goal was straightforward: parse the Mermaid artifact deterministically, render its architecture relationships into controlled natural-language evidence, and pass that evidence to the existing evaluator.
 
-Initial results were encouraging.
+That preprocessing layer proved necessary.
 
+The deterministic extractor and renderer preserved architecture evidence that the earlier LLM translation had altered, normalized, or fabricated. Controlled mutations could now survive preprocessing and reach the evaluator as represented in the source artifact.
+
+But removing that source of uncertainty exposed a more important problem:
+
+Faithful evidence did not guarantee faithful evaluation.
+
+Once deterministic preprocessing was working, CAL-005 shifted from primarily testing how to prepare Mermaid for AI evaluation to testing what happened when different AI evaluators received the same controlled evidence.
+
+Those experiments exposed several evaluator reasoning failures. Models could overlook explicit contradictory relationships, select valid but irrelevant evidence, reconcile contradictions by inventing unsupported explanations, or interpret the same controlled evidence differently.
+
+The project therefore became as much an evaluation experiment as a preprocessing experiment.
+
+Why Lambda was deferred
+
+The original Lambda architecture was not abandoned because the extractor or renderer was unsuitable for serverless execution.
+
+Both are small, deterministic, stateless transformations and remain good candidates for Lambda.
+
+Lambda was deferred because deployment was no longer the most important unanswered question.
+
+Once preprocessing could reliably preserve the architecture under test, operationalizing that code would not address the evaluator reasoning failures revealed during validation.
+
+CAL-005 therefore established a boundary between two different reliability questions:
+
+1. Did preprocessing faithfully represent the artifact?
+2. Did the AI evaluator correctly reason over that evidence?
+
+The first could be addressed deterministically.
+
+The second remained an AI evaluation problem.
+
+That distinction became the more important result of CAL-005.
 ### Known-good experiments
 
 The CAL-001 Mermaid architecture was translated into prose that retained enough networking and security evidence for Bedrock to return the expected `PASS` result.
