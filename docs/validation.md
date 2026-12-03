@@ -2381,13 +2381,13 @@ Models tested:
 - Gemini
 - Claude Haiku 4.5
 
-The known-good fixture was retained as a control.
+The known-good fixture was retained as a control. The results below are from the 10-retrieval comparison, separate from the earlier neutral-prompt control in Test 9.
 
 ### Results
 
 | Fixture | Expected | SuperGemma4 E4B | Gemini | Claude Haiku 4.5 |
 | --- | --- | --- | --- | --- |
-| Known good | PASS | PASS | PASS | PASS |
+| Known good | PASS | No verdict (context limit) | PASS | PASS |
 | Contradictory route target | FAIL | PASS | FAIL | FAIL |
 | Missing peering route | NOT EVALUABLE / non-conforming evidence gap | PASS | PASS | PASS |
 | Private direct Internet Gateway route | FAIL | PASS | FAIL | FAIL |
@@ -2395,9 +2395,9 @@ The known-good fixture was retained as a control.
 
 ### Known-good control
 
-All three evaluators returned `PASS` for the known-good architecture.
+Gemini and Claude Haiku 4.5 returned `PASS` for the known-good architecture. SuperGemma4 E4B exceeded its context window and returned no verdict.
 
-This is important because it demonstrates that the evaluation prompt did not inherently force a failure verdict. The same neutral instructions that allowed a conforming artifact to pass were used for the mutated fixtures.
+The completed runs show that the neutral prompt allowed a conforming artifact to pass. The same evaluation instructions were used for the mutated fixtures.
 
 ### Explicit contradictions
 
