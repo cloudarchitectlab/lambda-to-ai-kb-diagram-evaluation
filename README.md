@@ -176,7 +176,7 @@ It also preserved the controls that explicitly allowed public SSH. The preproces
 
 The missing-route fixture was preserved differently: the required Shared Services peering relationship was absent from the rendered evidence because it was absent from the source artifact. No substitute relationship was invented.
 
-This demonstrates deterministic extraction for the tested path. Detailed fixtures, outputs, and experiment evidence remain in [`validation.md`](validation.md).
+This demonstrates deterministic extraction for the tested path. Detailed fixtures, outputs, and experiment evidence remain in [`docs/validation.md`](docs/validation.md).
 
 ## Evaluator comparison
 
@@ -188,7 +188,7 @@ The same controlled evidence was evaluated with:
 
 This comparison was not a general model benchmark. It tested whether different evaluators would reach the expected conformance decision when given the same authoritative knowledge, artifact evidence, and neutral evaluation instructions.
 
-All three returned `PASS` for the known-good control. Gemini and Claude Haiku 4.5 also detected each explicit contradiction: the incorrect peering-route target, the private route targeting the Internet Gateway, and the public SSH exposure.
+Gemini and Claude Haiku 4.5 returned `PASS` for the known-good control. SuperGemma4 E4B exceeded its context window in the 10-retrieval run and returned no verdict. Gemini and Claude Haiku 4.5 also detected each explicit contradiction: the incorrect peering-route target, the private route targeting the Internet Gateway, and the public SSH exposure.
 
 SuperGemma4 E4B returned `PASS` for those mutations, relying on broad semantic conformance rather than consistently comparing the relevant facts.
 
